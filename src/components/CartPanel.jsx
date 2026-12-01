@@ -97,6 +97,14 @@ const CartPanel = () => {
           </h3>
         </div>
       </div>
+      <div className="flex justify-center pb-4">
+        <button
+          type="button"
+          className="bg-indigo-600 rounded-lg p-2 px-4 text-white font-semibold cursor-pointer active:scale-95 transition ease-in-out duration-200"
+        >
+          Proceed to checkout
+        </button>
+      </div>
     </div>
   );
 };
