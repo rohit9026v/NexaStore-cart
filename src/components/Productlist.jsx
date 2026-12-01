@@ -27,7 +27,7 @@ const Productlist = ({ id, name, price, image }) => {
       <div className="flex flex-col gap-4">
         <div>
           <h3 className="text-lg font-semibold">{name}</h3>
-          <p className="text-gray-600 font-semibold">{price}</p>
+          <p className="text-gray-600 font-semibold">{`₹${price}`}</p>
         </div>
         <div>
           <button

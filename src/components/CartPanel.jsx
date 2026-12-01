@@ -6,17 +6,15 @@ const CartPanel = () => {
   const { theme, setTheme } = useContext(ThemeCon);
   const { cart, setCart } = useContext(CartCon);
 
-  function handleClick(type) {}
-
   return (
-    <div className="flex flex-col border border-gray-200 rounded-lg w-md m-12 h-112 ">
+    <div className="flex flex-col border border-gray-200 rounded-lg w-md m-12 h-112">
       <div
-        className={`${theme === "light" ? "bg-[#FAF9F6]" : "bg-slate-950"} p-4`}
+        className={`${theme === "light" ? "bg-[#FAF9F6]" : "bg-slate-950"} p-4 `}
       >
         <h2 className="text-2xl font-semibold">Cart</h2>
       </div>
 
-      <div className=" flex flex-col flex-1 p-4 min-h-0">
+      <div className=" flex flex-col flex-1 p-4 min-h-0 ">
         <div className="flex-1  min-h-0 overflow-y-auto pr-2">
           {cart.length >= 1 ? (
             <div className="flex flex-col gap-4 overflow-y-auto">
@@ -31,25 +29,39 @@ const CartPanel = () => {
                     </div>
 
                     <div className="flex flex-col gap-1 items-center">
-                      <h3 className="text-lg font-semibold"> {item.price}</h3>
+                      <h3 className="text-lg font-semibold"> {`₹${item.price}`}</h3>
 
                       <div className="flex gap-3 border rounded-2xl px-2 text-lg">
                         <button
                           className="rounded cursor-pointer transition duration-100 ease-in-out active:scale-90  w-5 flex items-center justify-center"
                           onClick={() => {
-                            setCart((prev) =>
-                              prev.map((elem) => {
-                                if (elem.id === item.id) {
-                                  return { ...elem, qty: elem.qty - 1 };
-                                } else {
-                                  return item;
-                                }
-                              }),
-                            );
+                            if (item.qty === 1) {
+                              const confirmation = confirm(
+                                "Do you want to delete this item",
+                              );
+                              confirmation
+                                ? setCart((prev) =>
+                                    prev.filter((elem) => elem.id !== item.id),
+                                  )
+                                : item;
+                            } else {
+                              setCart((prev) =>
+                                prev.map((elem) => {
+                                  if (elem.id === item.id) {
+                                    return { ...elem, qty: elem.qty - 1 };
+                                  } else {
+                                    return elem;
+                                  }
+                                }),
+                              );
+                            }
                           }}
-                          disabled={item.qty <= 1}
                         >
-                          <img src="./src/assets/icons/minus.png" alt="" />
+                          {item.qty === 1 ? (
+                            <img src="./src/assets/icons/trash.png" alt="" />
+                          ) : (
+                            <img src="./src/assets/icons/minus.png" alt="" />
+                          )}
                         </button>
                         <span>{item.qty}</span>
                         <button
@@ -60,7 +72,7 @@ const CartPanel = () => {
                                 if (elem.id === item.id) {
                                   return { ...elem, qty: elem.qty + 1 };
                                 } else {
-                                  return item;
+                                  return elem;
                                 }
                               }),
                             );
@@ -88,12 +100,12 @@ const CartPanel = () => {
             </span>
           </h3>
           <h3 className="font-semibold text-lg">
-            Total Price:{" "}
+            Total Price: {" "}
             <span>
-              {cart.reduce((acc, current) => {
+             {`₹${cart.reduce((acc, current) => {
                 return acc + current.price * current.qty;
-              }, 0)}
-            </span>{" "}
+              }, 0)}`}
+            </span>
           </h3>
         </div>
       </div>
